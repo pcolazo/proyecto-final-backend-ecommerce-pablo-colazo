@@ -1,0 +1,173 @@
+### Pruebas de la API TechLab (IntelliJ: abrir este archivo y tocar el triangulo verde de cada request;
+### tambien funciona con la extension "REST Client" de VS Code).
+### Orden sugerido: productos -> categorias -> carrito -> pedidos -> errores.
+
+@host = http://localhost:8080
+
+### ===== PRODUCTOS =====
+
+### Listar todos
+GET {{host}}/api/productos
+
+### Buscar por nombre (parcial) y/o categoria
+GET {{host}}/api/productos?nombre=react
+
+###
+GET {{host}}/api/productos?categoriaId=1
+
+### Detalle de un producto
+GET {{host}}/api/productos/1
+
+### Producto inexistente -> 404 con mensaje claro (Clase 14, ejercicio 3)
+GET {{host}}/api/productos/9999
+
+### Crear producto -> 201
+POST {{host}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Curso de Docker Inicial",
+  "descripcion": "Contenedores desde cero",
+  "precio": 150000,
+  "stock": 25,
+  "stockMinimo": 5,
+  "imagenUrl": "/imagenes/icons8-js-64.png",
+  "categoriaId": 1
+}
+
+### Crear con datos invalidos -> 400 con detalle de cada campo
+POST {{host}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "precio": -10,
+  "stock": -1
+}
+
+### Actualizar producto
+PUT {{host}}/api/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Curso de HTML y CSS Inicial",
+  "descripcion": "Actualizado",
+  "precio": 190000,
+  "stock": 10,
+  "stockMinimo": 5,
+  "imagenUrl": "/imagenes/icons8-html-5-64.png",
+  "categoriaId": 1
+}
+
+### Ajustar solo el stock (administracion)
+PATCH {{host}}/api/productos/2/stock
+Content-Type: application/json
+
+{ "stock": 4 }
+
+### Alertas de stock bajo (usa el stock minimo de cada producto)
+GET {{host}}/api/productos/stock-bajo
+
+### Alertas con umbral propio
+GET {{host}}/api/productos/stock-bajo?umbral=10
+
+### Eliminar producto (204; 409 si ya forma parte de un pedido)
+DELETE {{host}}/api/productos/11
+
+### ===== CATEGORIAS =====
+
+###
+GET {{host}}/api/categorias
+
+###
+POST {{host}}/api/categorias
+Content-Type: application/json
+
+{ "nombre": "Datos", "descripcion": "Bases de datos y analisis" }
+
+### Eliminar categoria con productos -> 409
+DELETE {{host}}/api/categorias/1
+
+### ===== USUARIOS =====
+
+###
+GET {{host}}/api/usuarios
+
+###
+POST {{host}}/api/usuarios
+Content-Type: application/json
+
+{ "nombre": "Maria Perez", "email": "maria@example.com", "rol": "CLIENTE" }
+
+### ===== CARRITO (usuario 2 = Cliente Demo) =====
+
+###
+GET {{host}}/api/usuarios/2/carrito
+
+### Agregar producto (si ya estaba, suma la cantidad)
+POST {{host}}/api/usuarios/2/carrito/items
+Content-Type: application/json
+
+{ "productoId": 3, "cantidad": 2 }
+
+### Cambiar cantidad
+PUT {{host}}/api/usuarios/2/carrito/items/3
+Content-Type: application/json
+
+{ "cantidad": 4 }
+
+### Quitar un producto
+DELETE {{host}}/api/usuarios/2/carrito/items/3
+
+### Vaciar carrito
+DELETE {{host}}/api/usuarios/2/carrito
+
+### Convertir el carrito en pedido (descuenta stock, estado PENDIENTE)
+POST {{host}}/api/usuarios/2/carrito/checkout
+
+### ===== PEDIDOS =====
+
+### Crear pedido directo -> 201, estado PENDIENTE
+POST {{host}}/api/pedidos
+Content-Type: application/json
+
+{
+  "usuarioId": 2,
+  "items": [
+    { "productoId": 1, "cantidad": 2 },
+    { "productoId": 3, "cantidad": 1 }
+  ]
+}
+
+### Sin stock suficiente -> 400 "Stock insuficiente para ..."
+POST {{host}}/api/pedidos
+Content-Type: application/json
+
+{
+  "usuarioId": 2,
+  "items": [ { "productoId": 1, "cantidad": 9999 } ]
+}
+
+### Historial de un usuario
+GET {{host}}/api/usuarios/2/pedidos
+
+### Todos los pedidos (admin) o filtrados por estado
+GET {{host}}/api/pedidos
+
+###
+GET {{host}}/api/pedidos?estado=PENDIENTE
+
+### Detalle
+GET {{host}}/api/pedidos/1
+
+### Cambiar estado: PENDIENTE -> CONFIRMADO -> ENVIADO -> ENTREGADO (o CANCELADO, que devuelve el stock)
+PATCH {{host}}/api/pedidos/1/estado
+Content-Type: application/json
+
+{ "estado": "CONFIRMADO" }
+
+### Transicion invalida (ej. PENDIENTE -> ENTREGADO) -> 400
+PATCH {{host}}/api/pedidos/1/estado
+Content-Type: application/json
+
+{ "estado": "ENTREGADO" }

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TechLab - Sistema de gestión</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="barra">
+        <h1>SISTEMA DE GESTIÓN - TECHLAB</h1>
+        <div class="sesion">
+            <label for="selUsuario">Usuario:</label>
+            <select id="selUsuario"></select>
+        </div>
+    </header>
+
+    <nav class="menu" id="menu">
+        <button data-vista="productos">1) Gestionar Productos</button>
+        <button data-vista="categorias">2) Gestionar Categorías</button>
+        <button data-vista="carrito">3) Ver Carrito <span id="badgeCarrito" class="badge" hidden>0</span></button>
+        <button data-vista="pedido">4) Realizar Pedido</button>
+        <button data-vista="historial">5) Historial de Pedidos</button>
+        <button data-vista="admin">6) Administración</button>
+        <button data-vista="salir" class="salir">7) Salir</button>
+    </nav>
+
+    <div id="avisos" aria-live="polite"></div>
+    <main id="vista"></main>
+
+    <footer>TechLab · API REST con Spring Boot + MySQL</footer>
+    <script src="app.js"></script>
+</body>
+</html>

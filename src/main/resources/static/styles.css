@@ -1,0 +1,62 @@
+:root {
+    --azul: #1f3a5f;
+    --azul-claro: #2f6db5;
+    --fondo: #f3f5f8;
+    --borde: #d6dce5;
+    --ok: #1e8e4e;
+    --error: #c0392b;
+    --aviso: #d68910;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: #222; }
+.barra { background: var(--azul); color: #fff; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.barra h1 { margin: 0; font-size: 1.15rem; letter-spacing: .04em; }
+.sesion { display: flex; gap: 8px; align-items: center; }
+.menu { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 24px; background: #fff; border-bottom: 1px solid var(--borde); }
+.menu button { border: 1px solid var(--borde); background: #fff; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: .9rem; }
+.menu button:hover { background: #eef3fa; }
+.menu button.activo { background: var(--azul-claro); color: #fff; border-color: var(--azul-claro); }
+.menu .salir { margin-left: auto; }
+main { max-width: 1100px; margin: 20px auto; padding: 0 16px 40px; }
+h2 { margin: 0 0 14px; color: var(--azul); }
+h3 { color: var(--azul); }
+.panel { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.barra-herramientas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+input, select, textarea { padding: 7px 9px; border: 1px solid var(--borde); border-radius: 6px; font: inherit; }
+input[type=number] { width: 90px; }
+button { font: inherit; }
+.btn { background: var(--azul-claro); color: #fff; border: 0; padding: 7px 12px; border-radius: 6px; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn.sec { background: #6b7a90; }
+.btn.peligro { background: var(--error); }
+.btn.ok { background: var(--ok); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.tarjeta img { width: 48px; height: 48px; object-fit: contain; }
+.tarjeta .acciones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; align-items: center; }
+.precio { font-size: 1.15rem; font-weight: 600; color: var(--azul); }
+.chip { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: .78rem; background: #e6edf7; color: var(--azul); }
+.chip.bajo { background: #fdebd0; color: #935116; }
+.chip.PENDIENTE { background: #fdebd0; color: #935116; }
+.chip.CONFIRMADO { background: #d6eaf8; color: #1b4f72; }
+.chip.ENVIADO { background: #e8daef; color: #5b2c6f; }
+.chip.ENTREGADO { background: #d5f5e3; color: #196f3d; }
+.chip.CANCELADO { background: #fadbd8; color: #922b21; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+th { background: #eef3fa; font-size: .85rem; }
+td.num, th.num { text-align: right; }
+.formulario { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.formulario label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: #444; }
+.formulario .ancho { grid-column: 1 / -1; }
+.vacio { color: #666; padding: 18px; text-align: center; }
+.badge { background: var(--error); color: #fff; border-radius: 10px; padding: 0 7px; font-size: .75rem; }
+#avisos { position: fixed; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 8px; z-index: 10; max-width: 380px; }
+.aviso { padding: 10px 14px; border-radius: 8px; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.2); font-size: .9rem; }
+.aviso.ok { background: var(--ok); }
+.aviso.error { background: var(--error); }
+.aviso ul { margin: 4px 0 0 16px; padding: 0; }
+.pedido { border: 1px solid var(--borde); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #fff; }
+.pedido header { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+footer { text-align: center; color: #777; font-size: .8rem; padding: 18px; }
